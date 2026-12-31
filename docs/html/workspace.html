@@ -1,0 +1,210 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace and playback &mdash; UCrysPy 0.2.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=14672bda"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Structural analysis and unit cells" href="analysis.html" />
+    <link rel="prev" title="Install and open UCrysPy" href="installation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            UCrysPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install and open UCrysPy</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Workspace and playback</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#files-and-camera">Files and camera</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#playback-and-live-analysis">Playback and live analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modification">Modification</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Structural analysis and unit cells</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build a standalone release</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">UCrysPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Workspace and playback</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/workspace.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="workspace-and-playback">
+<h1>Workspace and playback<a class="headerlink" href="#workspace-and-playback" title="Link to this heading"></a></h1>
+<p>The top bar holds <strong>Upload</strong>, frame number, species filter, view selector,
+active-site count, and light/dark toggle. <strong>Analysis controls</strong> on the left
+contains <strong>Unit cell detection</strong>, <strong>Modification</strong>, and <strong>Live analysis</strong>.
+Drag the splitter between the sidebar and simulation viewport. On narrow
+windows, the sections stack so the same controls remain available.</p>
+<section id="files-and-camera">
+<h2>Files and camera<a class="headerlink" href="#files-and-camera" title="Link to this heading"></a></h2>
+<p>Click <strong>Upload</strong> or drop a GSD or POS trajectory onto the <strong>Upload</strong>
+button. Click the adjacent <strong>×</strong> to unload the trajectory and clear its
+analysis. The viewport uses convex-polyhedron definitions and particle
+orientations embedded in GSD. A positive <code class="docutils literal notranslate"><span class="pre">rounding_radius</span></code> or <code class="docutils literal notranslate"><span class="pre">sweep_radius</span></code>
+draws a spheropolyhedron with offset faces and rounded edges and corners.
+The viewport shows the periodic box edges. Its lower-left x, y, and z marker follows the
+camera and the current box vectors, including tilted boxes. Drag to orbit,
+scroll to zoom, and drag with the middle mouse button to pan. Zoom and camera orientation persist as the
+trajectory advances. Use <strong>Save image</strong> to export the viewport as a PNG.</p>
+<p><strong>Appearance</strong> controls particle shapes, reconstructed hull opacity, and
+ambient occlusion. Occlusion can be enabled independently during playback.
+Colored polyhedra retain their faces when selecting or advancing frames.</p>
+</section>
+<section id="playback-and-live-analysis">
+<h2>Playback and live analysis<a class="headerlink" href="#playback-and-live-analysis" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open a multi-frame trajectory. Press <strong>Space</strong> in the viewport or use
+<strong>Play (Space)</strong>. Use the previous/next buttons or arrow keys to step.</p></li>
+<li><p>Drag the frame slider and release it on the desired frame. The top frame
+field reflects the same one-based frame number. Enter a frame number at
+the top to move the slider to that position.</p></li>
+<li><p>The default target interval is 100 ms. The menu also offers 250, 500,
+and 900 ms. With live analysis enabled,
+the calculations and rendering can increase the observed interval.</p></li>
+<li><p>Open <strong>Live analysis</strong>. Enable <strong>Live RDF</strong>, <strong>Live BOD</strong>, or both.
+Set the live RDF maximum radius and the live BOD minimum and maximum
+shell radii here. Live BOD’s Gaussian width is in degrees and defaults
+to 0.0°. The live RDF uses the bin count from the RDF section.</p></li>
+<li><p>With both charts enabled, they share the area below the simulation.
+A single chart sits below the full-height viewport and can be reached
+by scrolling the viewport panel. The BOD sphere follows the simulation
+orientation, and scrolling over it zooms the sphere independently.</p></li>
+<li><p>Use <strong>Return to analysis</strong> or <strong>Esc</strong> from the viewport to return to
+the working frame and its analysis state.</p></li>
+</ol>
+</section>
+<section id="modification">
+<h2>Modification<a class="headerlink" href="#modification" title="Link to this heading"></a></h2>
+<p>Expand <strong>Replicate simulation box</strong> under <strong>Modification</strong>. Enter positive
+integer repeat counts for X, Y, and Z, then click <strong>Apply replication</strong>.
+The counts are relative to the original box and apply to analysis and
+playback. For example, 2 × 1 × 3 creates six copies of the population
+at that point in the modification order. <strong>Reset replication</strong> returns
+to the original box while replaying the other active modifications.</p>
+<ul class="simple">
+<li><p>Open <strong>Volume fraction</strong> to scale each particle type independently. <strong>1.0</strong>
+is the original volume, and <strong>0.5</strong> is half volume. Linear dimensions
+are scaled by the cube root of the fraction.</p></li>
+<li><p>Use a type’s <strong>Color</strong> control to choose a new color. Applying the type
+color to all particles of that type clears individual overrides for it.</p></li>
+<li><p>Open <strong>Bonds</strong> and enable <strong>Show bonds</strong> to display center-to-center
+bonds within the chosen distance. Use <strong>Bond color</strong> to change their appearance.</p></li>
+<li><p>Open <strong>Select particles</strong>, check <strong>Enable particle picking</strong>, then click
+a visible particle. The frontmost selected particle turns gold. A second
+click deselects it. Turning on picking during playback pauses on the
+currently visible frame.</p></li>
+<li><p>Choose <strong>Color selected</strong>, <strong>Delete selected</strong>, or
+<strong>Delete all except selected</strong>. <strong>Reset particle edits</strong> removes manual
+deletions and individual color changes. Changes are made in memory, so the
+source file retains its original data.</p></li>
+<li><p>Open <strong>Select particles by type</strong> and choose a species to isolate it
+immediately. <strong>Delete selected</strong> removes that type from the working
+population. <strong>Delete other than selected</strong> keeps only that type.
+<strong>Reset type selection</strong> removes type restrictions and type-based deletions.</p></li>
+</ul>
+<p>Collapsing a section keeps its current settings in effect.</p>
+<ul class="simple">
+<li><p>Open <strong>Measure particle distance</strong>, enable <strong>Pick two particles</strong>, then
+click the two visible particles. They turn gold. The readout gives both
+particle IDs, periodic distance, and direct center-to-center distance.</p></li>
+<li><p>Open <strong>Slice simulation box</strong>, choose X, Y, or Z as the normal, and enter
+a signed offset from the box center and a full slice width. <strong>Apply slice</strong>
+displays the particles whose centers are inside the slab. Use <strong>Clear
+slice</strong> to see the full box again.</p></li>
+<li><p>Open <strong>Filter by particle distance</strong> and pick a reference. Enter a
+periodic distance condition such as <code class="docutils literal notranslate"><span class="pre">dist</span> <span class="pre">&lt;</span> <span class="pre">1.5</span></code> or
+<code class="docutils literal notranslate"><span class="pre">0.5</span> <span class="pre">&lt;=</span> <span class="pre">dist</span> <span class="pre">&lt;=</span> <span class="pre">2</span></code>. Apply or clear the filter in the same section.
+A slice and a distance filter can be combined. Both change the working
+population used for viewing, analysis, and playback. The picked reference
+for an applied filter is tracked by particle row and replica tile. If
+that reference is absent in a frame, the filter shows an empty population.</p></li>
+</ul>
+<p>Population modifications apply in the order they were first added. Editing
+one updates it in place. An individual reset removes the corresponding tool’s
+modifications and reapplies the others. <strong>Reset all modifications</strong> restores
+the current frame’s original box, particle population, and appearance.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="installation.html" class="btn btn-neutral float-left" title="Install and open UCrysPy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="analysis.html" class="btn btn-neutral float-right" title="Structural analysis and unit cells" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Install and open UCrysPy &mdash; UCrysPy 0.2.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=14672bda"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Workspace and playback" href="workspace.html" />
+    <link rel="prev" title="UCrysPy Desktop 0.2.9" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            UCrysPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Install and open UCrysPy</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#macos">macOS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#windows">Windows</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#linux">Linux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#included-manual">Included manual</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">Workspace and playback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="analysis.html">Structural analysis and unit cells</a></li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build a standalone release</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">UCrysPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Install and open UCrysPy</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/installation.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="install-and-open-ucryspy">
+<h1>Install and open UCrysPy<a class="headerlink" href="#install-and-open-ucryspy" title="Link to this heading"></a></h1>
+<p>A built UCrysPy distribution includes its Python runtime, Qt, VTK, and
+scientific libraries. It runs locally and can open trajectory files without an
+internet connection.</p>
+<section id="macos">
+<h2>macOS<a class="headerlink" href="#macos" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Check <strong>Apple menu → About This Mac</strong>. The prebuilt archive is for Macs
+with an Apple chip. The minimum macOS version for the supplied bundle is
+listed in <strong>START-HERE.txt</strong> in that archive.</p></li>
+<li><p>Double-click the macOS ZIP in Finder and wait for extraction.</p></li>
+<li><p>Move <strong>UCrysPy.app</strong> into <strong>Applications</strong> (or into your own folder).</p></li>
+<li><p>Open <strong>UCrysPy.app</strong>. The viewport opens with the FCC example.</p></li>
+<li><p>Use <strong>Upload</strong> to open a local GSD or POS trajectory.</p></li>
+</ol>
+<p>The supplied local build has an ad-hoc signature. If Gatekeeper blocks it
+after downloading, verify that it came from your trusted distributor. Then
+open <strong>System Settings → Privacy &amp; Security</strong> and use <strong>Open Anyway</strong> for
+UCrysPy if macOS offers it. For a managed Mac, follow the instructions from
+your administrator. A distributor can sign with Developer ID and notarize
+the app before sharing it broadly.</p>
+<p>On an Intel Mac, build the source kit with an Intel Python on an Intel
+machine. Keep the full app bundle together when moving it.</p>
+</section>
+<section id="windows">
+<h2>Windows<a class="headerlink" href="#windows" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Obtain the Windows build from your distributor, or create it from the
+cross-platform kit using <a class="reference internal" href="building.html"><span class="doc">Build a standalone release</span></a>.</p></li>
+<li><p>Right-click the Windows ZIP, select <strong>Extract All</strong>, and choose a writable
+folder.</p></li>
+<li><p>Open the extracted <strong>UCrysPy</strong> folder and double-click <strong>UCrysPy.exe</strong>.
+Keep <strong>_internal</strong> in the same folder as the executable.</p></li>
+<li><p>Use <strong>Upload</strong> to open a GSD or POS file.</p></li>
+</ol>
+<p>If Windows SmartScreen blocks an unsigned distribution, verify its origin
+with the distributor. A signed build is preferable for general distribution.
+On a managed machine, follow the organization’s installation policy.</p>
+</section>
+<section id="linux">
+<h2>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>Obtain the Linux build for your Linux distribution and CPU architecture,
+or create it with <a class="reference internal" href="building.html"><span class="doc">Build a standalone release</span></a>. A build made on a newer Linux release
+can require newer system libraries.</p></li>
+<li><p>Extract the ZIP into a directory where you have write access. Preserve
+symbolic links and file permissions. The command-line <cite>unzip</cite> utility
+preserves them in archives made by the included build workflow.</p></li>
+<li><p>Enter the <strong>UCrysPy</strong> directory and run the launcher.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>UCrysPy
+chmod<span class="w"> </span>+x<span class="w"> </span>UCrysPy
+./UCrysPy
+</pre></div>
+</div>
+</li>
+<li><p>Use a graphical desktop session with working OpenGL. If Qt reports a
+missing <strong>xcb</strong> plugin dependency, install the graphics and XCB system
+libraries listed in <a class="reference internal" href="building.html"><span class="doc">Build a standalone release</span></a>.</p></li>
+</ol>
+<p>Open the app in your desktop session so VTK can use its OpenGL renderer.
+For a display-managed server, launch with access to its graphical display.</p>
+</section>
+<section id="included-manual">
+<h2>Included manual<a class="headerlink" href="#included-manual" title="Link to this heading"></a></h2>
+<p>Open <strong>docs/html/index.html</strong> from the source kit or the corresponding
+<strong>docs/index.html</strong> in the ready-to-run macOS archive.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="UCrysPy Desktop 0.2.9" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="workspace.html" class="btn btn-neutral float-right" title="Workspace and playback" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

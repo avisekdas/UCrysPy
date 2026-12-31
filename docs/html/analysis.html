@@ -1,0 +1,186 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structural analysis and unit cells &mdash; UCrysPy 0.2.9 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=14672bda"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Build a standalone release" href="building.html" />
+    <link rel="prev" title="Workspace and playback" href="workspace.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            UCrysPy
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Install and open UCrysPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workspace.html">Workspace and playback</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Structural analysis and unit cells</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#radial-distribution-and-bond-order">Radial distribution and bond order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#local-environments-and-symmetry">Local environments and symmetry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#unit-cell-and-basis">Unit cell and basis</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="building.html">Build a standalone release</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">UCrysPy</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Structural analysis and unit cells</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/analysis.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="structural-analysis-and-unit-cells">
+<h1>Structural analysis and unit cells<a class="headerlink" href="#structural-analysis-and-unit-cells" title="Link to this heading"></a></h1>
+<p>Open <strong>Unit cell detection (UCrysPy)</strong> in the analysis sidebar. The
+section starts collapsed. Try the workflow with the included FCC example
+before applying it to a new dataset.</p>
+<section id="radial-distribution-and-bond-order">
+<h2>Radial distribution and bond order<a class="headerlink" href="#radial-distribution-and-bond-order" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Select the working frame and, if desired, a species in the top bar.</p></li>
+<li><p>Set RDF bins and maximum radius. Click <strong>Calculate RDF</strong>. Use peaks
+and adjacent minima to choose a bond shell.</p></li>
+<li><p>Set the inner and outer radii for the shell. Open <strong>Bond-order diagram</strong>
+and click <strong>Plot bond directions</strong>. Increase <strong>Gaussian filter σ</strong> to
+smooth the spherical histogram. The default of 0.0° shows unsmoothed
+bins. The view displays only the sphere.</p></li>
+<li><p>If you need to estimate the number of bond-direction clusters, open
+<strong>Bond clustering &amp; elbow curve</strong>, set the sweep range, and click
+<strong>Calculate elbow curve</strong>.</p></li>
+</ol>
+<p>Hover over either plot to highlight the sample nearest the pointer’s
+horizontal position. The readout shows distance and g(r) for RDF, or the
+number of clusters and inertia for the KMeans elbow curve.</p>
+<p>When at least two particle types are available, open <strong>Partial RDF</strong> and
+choose types A and B. <strong>Calculate partial RDF</strong> uses the RDF bins and
+maximum radius above and computes A–A, B–B, and A–B for the working
+frame. Choose the pair to display. A same-type RDF requires two particles
+of that type. The plot uses both species even if the main viewport shows
+only one through the top <strong>Species</strong> filter. The partial RDF respects
+the working population after <strong>Modification</strong> tools are applied.</p>
+</section>
+<section id="local-environments-and-symmetry">
+<h2>Local environments and symmetry<a class="headerlink" href="#local-environments-and-symmetry" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>In <strong>Local environments</strong>, enter a bond cluster count and an environment
+match fraction. Select <strong>Identify environments</strong>.</p></li>
+<li><p>Inspect the ranked groups and suggested tolerances. To retain a record of
+a group, choose it and click <strong>Download isolated coordinates</strong>.</p></li>
+<li><p>Select <strong>Bravais lattice</strong> to continue to <strong>Global symmetry</strong>. Selecting
+<strong>Non-Bravais lattice</strong> filters the working population to the selected
+environment and returns to the RDF and BOD controls. Recalculate them
+for that subset to choose a new bond shell.</p></li>
+<li><p>In <strong>Global symmetry</strong>, adjust the distance and angular tolerances if
+needed, then click <strong>Accept Bravais subset and detect class</strong>. If the
+detected rotations are insufficient, choose an appropriate fallback
+class and calculate again.</p></li>
+</ol>
+</section>
+<section id="unit-cell-and-basis">
+<h2>Unit cell and basis<a class="headerlink" href="#unit-cell-and-basis" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>In <strong>Unit-cell reconstruction</strong>, adjust site tolerances and fractional
+hull volume increase. Leave the reference field blank to try the active sites nearest the
+center, or enter an active zero-based particle ID.</p></li>
+<li><p>Click <strong>Search candidate cells</strong>. A successful search switches the viewport
+to <strong>Unit cell</strong>. Choose a candidate triplet if more than one passes the
+checks. If none passes, the search shows a message in the reconstruction section.</p></li>
+<li><p>The viewport shows a single unit cell and its included sites. The BOD
+displays the original working-frame population before species or environment
+filtering when you open the BOD section in the unit-cell view.</p></li>
+<li><p>Click <strong>Determine space group and basis</strong> to open <strong>Unit cell details</strong> beneath
+the viewport. Scroll through the symmetry, Cartesian lattice vectors, lattice
+angles, and fractional basis coordinates. Click the <strong>Unit cell details</strong>
+header to collapse or reopen it.</p></li>
+<li><p>Select <strong>Download cell and site IDs</strong> to export the chosen candidate and its
+basis as JSON.</p></li>
+</ol>
+<p>The built-in FCC example yields a conventional F-centered cubic cell with
+14 displayed lattice sites on the boundary and a space-group number of
+225 at the default tolerances.</p>
+<p>See the <a class="reference external" href="https://www.sciencedirect.com/science/article/abs/pii/S0010465526001438">UCrysPy method paper</a>
+for the reconstruction method.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="workspace.html" class="btn btn-neutral float-left" title="Workspace and playback" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="building.html" class="btn btn-neutral float-right" title="Build a standalone release" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright .</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
