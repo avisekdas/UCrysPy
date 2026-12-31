@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>UCrysPy interactive 3D plot</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow:hidden;background:var(--uc-panel);color:var(--uc-ink);font:13px/1.4 system-ui,-apple-system,sans-serif}
+#scene-workspace,#plot{width:100%;min-width:0}
+#plot{overflow:hidden;background:var(--uc-canvas)}
+#picker,#trajectory{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 9px}
+#picker[hidden],#trajectory[hidden]{display:none}
+#trajectory{border-top:1px solid var(--uc-edge);font-size:12px}
+#trajectory-index{flex:1;min-width:50px;accent-color:var(--uc-teal)}
+#trajectory-status{font-size:11px;color:var(--uc-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.trajectory-zoom{display:flex;gap:4px}
+#live-analysis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:9px;padding:9px;background:var(--uc-bg)}
+#live-analysis[hidden],#live-rdf-card[hidden],#live-bod-card[hidden]{display:none}
+.live-card{min-width:0;border:1px solid var(--uc-edge);border-radius:8px;overflow:hidden;background:var(--uc-panel)}
+.live-label{display:flex;gap:4px 8px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+    padding:6px 9px;border-bottom:1px solid var(--uc-edge);font-size:12px;overflow-wrap:anywhere}
+.live-label span{font-size:11px;color:var(--uc-muted)}
+button,select{min-height:27px;padding:3px 7px;border:1px solid var(--uc-edge);border-radius:6px;
+    background:var(--uc-panel);color:inherit;font:inherit}
+button{cursor:pointer}
+button:enabled:hover{background:var(--uc-subtle)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--uc-teal);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+</style>
+<script src="plotly.min.js"></script></head><body>
+<div id="picker" hidden><strong id="picker-frame"></strong><span id="count">0 selected</span>
+<label for="particle-color">Color</label><input id="particle-color" type="color" value="#cf4d6f" aria-label="Selected particle color">
+<button id="color" disabled>Color selected</button>
+<button id="remove" disabled>Delete selected particles</button>
+<button id="keep" disabled>Delete all except selected</button></div>
+<div id="scene-workspace"><div id="plot"></div>
+<div id="trajectory" hidden>
+<button id="trajectory-play" aria-keyshortcuts="Space">Play trajectory (Space)</button>
+<button id="trajectory-prev" aria-label="Previous frame">◀</button>
+<button id="trajectory-next" aria-label="Next frame">▶</button>
+<input id="trajectory-index" type="range" min="1" max="1" value="1" step="1" aria-label="Trajectory frame">
+<label for="trajectory-interval">Interval</label><select id="trajectory-interval" aria-label="Frame interval">
+<option value="100">100 ms</option><option value="250" selected>250 ms</option><option value="500">500 ms</option><option value="900">900 ms</option>
+</select>
+<div class="trajectory-zoom" role="group" aria-label="Simulation box zoom">
+<button id="trajectory-zoom-in" aria-label="Zoom in" title="Zoom in on the simulation box">Zoom +</button>
+<button id="trajectory-zoom-out" aria-label="Zoom out" title="Zoom out from the simulation box">Zoom −</button>
+</div>
+<button id="trajectory-reset" title="Reset viewport camera and zoom">Reset</button>
+<button id="trajectory-exit" disabled>Return to analysis</button><span id="trajectory-status" role="status"></span>
+</div>
+<div id="live-analysis" hidden>
+<section id="live-rdf-card" class="live-card" hidden><div class="live-label"><strong>Radial distribution</strong><span id="live-rdf-label"></span></div><div id="live-rdf"></div></section>
+<section id="live-bod-card" class="live-card" hidden><div class="live-label"><strong>Bond-order diagram</strong><span id="live-bod-label"></span></div><div id="live-bod"></div></section>
+</div></div>
+<script src="trajectory.js"></script><script src="live_analysis.js"></script><script src="picking.js"></script><script src="camera.js"></script></body></html>
